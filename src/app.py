@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi_swagger_ui_theme import setup_swagger_ui_theme
 
+from src.core import exception_handlers
 from src.core.config import STATIC_DIR, settings
 from src.core.logging import configure_logging
 from src.core.project import PROJECT_NAME, PROJECT_VERSION
@@ -19,6 +20,8 @@ app = FastAPI(
 setup_swagger_ui_theme(app, docs_path="/docs")
 
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+exception_handlers.register_exception_handlers(app)
 
 app.include_router(pages.router)
 
