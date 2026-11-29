@@ -6,7 +6,7 @@ from src.schemas.posts import PostCreate, PostResponse
 router = APIRouter()
 
 
-@router.get("/api/posts", tags=["posts api"], response_model=list[PostResponse])
+@router.get("/api/posts", tags=["all posts"], response_model=list[PostResponse])
 def get_posts():
     return posts
 
@@ -23,6 +23,7 @@ def get_post(post_id: int):
     "/api/posts",
     response_model=PostResponse,
     status_code=status.HTTP_201_CREATED,
+    tags=["create post"],
 )
 def create_post(post: PostCreate):
     new_id = max(int(p["id"]) for p in posts) + 1 if posts else 1
