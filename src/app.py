@@ -3,8 +3,10 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi_swagger_ui_theme import setup_swagger_ui_theme
 
+from src import models  # noqa: F401
 from src.core import exception_handlers
 from src.core.config import STATIC_DIR, settings
+from src.core.database import Base, engine
 from src.core.logging import configure_logging
 from src.core.project import PROJECT_NAME, PROJECT_VERSION
 from src.routes import api, pages
@@ -12,6 +14,8 @@ from src.routes import api, pages
 configure_logging(settings.log_level, settings.log_json)
 
 log = structlog.get_logger(__name__)
+
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title=PROJECT_NAME,
