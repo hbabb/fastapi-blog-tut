@@ -7,7 +7,7 @@ from src.sample_posts import posts
 router = APIRouter(include_in_schema=False)
 
 
-@router.get("/", name="home")
+@router.get("/")
 def home(request: Request):
     return templates.TemplateResponse(
         request,
@@ -16,7 +16,7 @@ def home(request: Request):
     )
 
 
-@router.get("/posts", name="posts")
+@router.get("/posts")
 def all_posts(request: Request):
     return templates.TemplateResponse(
         request,
@@ -25,7 +25,7 @@ def all_posts(request: Request):
     )
 
 
-@router.get("/posts/{post_id}", name="single post")
+@router.get("/posts/{post_id}")
 def post_page(request: Request, post_id: int):
     for post in posts:
         if post.get("id") == post_id:
