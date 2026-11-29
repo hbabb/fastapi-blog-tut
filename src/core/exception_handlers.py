@@ -17,7 +17,11 @@ def register_exception_handlers(app: FastAPI) -> None:
         )
 
         if request.url.path.startswith("/api"):
-            return JSONResponse(status_code=exception.status_code, content={"detail": message})
+            return JSONResponse(
+                status_code=exception.status_code,
+                content={"detail": message},
+                headers=exception.headers,
+            )
 
         return templates.TemplateResponse(
             request,
@@ -28,6 +32,7 @@ def register_exception_handlers(app: FastAPI) -> None:
                 "message": message,
             },
             status_code=exception.status_code,
+            headers=exception.headers,
         )
 
     @app.exception_handler(RequestValidationError)
